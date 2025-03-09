@@ -3,7 +3,10 @@ import pandas
 import numpy as np
 
 def linear_function(x, a, b):
-		return ((a * x) + b)
+	"""
+		Linear function to predict the price of a car
+	"""
+	return ((a * x) + b)
 
 def load_data(path: str) -> np.ndarray:
 	"""
