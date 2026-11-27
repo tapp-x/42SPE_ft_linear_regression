@@ -12,8 +12,8 @@ class linear:
 	"""
 
 	def __init__(self, path="./data.csv"):
-		self.learn_rate = 0.00001
-		self.loop = 100000
+		self.learn_rate = 0.01
+		self.loop = 1000
 		self.theta0 = 0
 		self.theta1 = 0
 		self.total_loss = 0
@@ -28,6 +28,10 @@ class linear:
 		self.std_km = np.std(self.km)
 		self.mean_prices = sum(self.prices) / self.m
 		self.std_prices = np.std(self.prices)
+		if self.std_km == 0:
+			raise ValueError("Mileage must contain at least two distinct values")
+		if self.std_prices == 0:
+			raise ValueError("Price must contain at least two distinct values")
 		
 		self.x_norm = (self.km - self.mean_km) / self.std_km
 		self.y_norm = (self.prices - self.mean_prices) / self.std_prices
@@ -44,7 +48,7 @@ class linear:
 
 		for x in range (self.m):
 			prediction = linear_function(self.x_norm[x], self.theta1, self.theta0)
-			error = self.x_norm[x] - prediction
+			error = prediction - self.y_norm[x]
 			self.glob_loss += error ** 2
 
 			sum_t0_loss += error
@@ -78,8 +82,12 @@ def main():
 			f.write(f"t0: {t0_final}\n")
 			f.write(f"t1: {t1_final}\n")
 
-	except FileNotFoundError:
-		print("FileNotFoundError: 'data.csv' not found")
+	except FileNotFoundError as error:
+		print(f"FileNotFoundError: {error}")
+		sys.exit(1)
+
+	except (TypeError, ValueError) as error:
+		print(f"ValueError: {error}")
 		sys.exit(1)
 
 
