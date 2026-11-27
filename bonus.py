@@ -42,11 +42,12 @@ def main():
 	Y = dataset[:, 1]
 
 	x_range = np.linspace(min(X), max(X), len(X))
-	y_pred = t0_final + t1_final * x_range
+	y_line = t0_final + t1_final * x_range
+	y_pred = t0_final + t1_final * X
 
 	plt.figure(figsize=(12, 8))
 	plt.scatter(X, Y, color='blue', alpha=0.6, label="Actual Data")
-	plt.plot(x_range, y_pred, color='red', linewidth=2, label="Regression line")
+	plt.plot(x_range, y_line, color='red', linewidth=2, label="Regression line")
 	
 	plt.xlabel("Km")
 	plt.ylabel("Price")
